@@ -1,6 +1,6 @@
-# Real Estate Property Listing Website, PROPNEST
+# PROPNEST
 
-A complete front-end real estate website built with HTML, CSS, and JavaScript. Features property listings, search/filter functionality, favorites, and admin panel.
+A complete front-end real estate website built with HTML, CSS, and JavaScript. 
 
 ## 📁 Project Structure
 
@@ -41,9 +41,6 @@ real-estate-website/
 └── README.md                  # This file ✅
 ```
 
-## ✅ PROJECT 100% COMPLETE!
-
-All pages and functionality have been implemented!
 
 ### HTML Pages (6/6) ✅
 - ✅ **index.html** - Beautiful home page with hero, search, featured properties
@@ -81,22 +78,7 @@ mkdir real-estate-website
 cd real-estate-website
 ```
 
-### 2. Create Folder Structure
-```bash
-mkdir css js images
-mkdir images/properties images/icons
-```
-
-### 3. Add All Files
-Copy all the provided files into their respective folders:
-- All HTML files → Root directory
-- All CSS files → `css/` folder
-- All JS files → `js/` folder
-
-### 4. Open in Browser
-Simply open `index.html` in any modern web browser!
-
-## 🎯 Complete Features List
+## Complete Features
 
 ### ✅ User Features
 - **Home Page**
@@ -189,8 +171,7 @@ Simply open `index.html` in any modern web browser!
 
 ### Typography
 - **Font Family:** Segoe UI (system font)
-- **Responsive scaling**
-- **Clear hierarchy**
+
 
 ### Components
 - Property cards with hover effects
@@ -272,7 +253,7 @@ Each property contains:
 - ✅ Edge (latest)
 - ✅ Mobile browsers (iOS Safari, Chrome Mobile)
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - **HTML5** - Semantic markup, forms
 - **CSS3** - Flexbox, Grid, Animations, Gradients
@@ -281,7 +262,7 @@ Each property contains:
 - **Responsive Design** - Mobile-first approach
 - **No dependencies** - Pure vanilla JavaScript
 
-## 📝 Key Features by File
+## Key Features by File
 
 ### HTML Files
 1. **index.html** - Hero, search, featured properties
@@ -311,7 +292,7 @@ Each property contains:
 8. **admin-panel.js** - CRUD operations
 9. **contact-form.js** - Form validation
 
-## 🎓 Learning Outcomes
+## Learning Outcomes
 
 This project demonstrates:
 - ✅ Modern HTML5 semantic markup
@@ -327,7 +308,7 @@ This project demonstrates:
 - ✅ Session management
 - ✅ Code organization and modularity
 
-## 📄 Academic Project Notice
+## Academic Project Notice
 
 This is a front-end only academic project built for educational purposes to demonstrate:
 - Modern web development practices
@@ -335,10 +316,6 @@ This is a front-end only academic project built for educational purposes to demo
 - JavaScript programming skills
 - User interface design
 - Data management with localStorage
-
-**Note:** This is a demonstration project. The admin authentication is NOT secure.
-
-
 
 All required pages and features from the SRS document have been implemented:
 - ✅ 6 HTML pages
@@ -352,10 +329,5 @@ All required pages and features from the SRS document have been implemented:
 - ✅ Form validation
 - ✅ localStorage persistence
 
-**Ready for testing and deployment!**
-
----
-
 **Author:** Abanda Glory  
-**License:** Free for educational use  
-**Last Updated:** 2025
+**Email:** abandaglory91@gmail.com

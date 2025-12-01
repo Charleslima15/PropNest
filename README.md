@@ -245,14 +245,6 @@ Each property contains:
    - Delete property
    - View statistics
 
-## 🌐 Browser Support
-
-- ✅ Chrome (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Edge (latest)
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile)
-
 ## Technologies Used
 
 - **HTML5** - Semantic markup, forms
@@ -308,16 +300,16 @@ This project demonstrates:
 - ✅ Session management
 - ✅ Code organization and modularity
 
-## Academic Project Notice
+## Project Notice
 
-This is a front-end only academic project built for educational purposes to demonstrate:
+This is a front-end project demonstrating:
 - Modern web development practices
 - Responsive design principles
 - JavaScript programming skills
 - User interface design
 - Data management with localStorage
 
-All required pages and features from the SRS document have been implemented:
+Pages and features which have been implemented:
 - ✅ 6 HTML pages
 - ✅ 7 CSS files  
 - ✅ 9 JavaScript files

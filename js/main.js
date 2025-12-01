@@ -10,6 +10,25 @@ function createPropertyCard(property) {
     const isFav = isFavorite(property.id);
     const heartIcon = isFav ? '❤️' : '🤍';
     
+    // Different features display for land vs buildings
+    let featuresHTML = '';
+    if (property.type === 'land') {
+        featuresHTML = `
+            <div class="property-features">
+                <span>🏞️ ${property.type}</span>
+                <span>📐 ${property.area}m²</span>
+            </div>
+        `;
+    } else {
+        featuresHTML = `
+            <div class="property-features">
+                ${property.bedrooms > 0 ? `<span>🛏️ ${property.bedrooms}</span>` : ''}
+                ${property.bathrooms > 0 ? `<span>🚿 ${property.bathrooms}</span>` : ''}
+                <span>📐 ${property.area}m²</span>
+            </div>
+        `;
+    }
+    
     return `
         <div class="property-card">
             <div class="property-image">
@@ -23,11 +42,7 @@ function createPropertyCard(property) {
                 <h3>${property.title}</h3>
                 <p class="property-location">📍 ${property.location}</p>
                 <p class="property-price">${formatPrice(property.price)}</p>
-                <div class="property-features">
-                    ${property.bedrooms > 0 ? `<span>🛏️ ${property.bedrooms}</span>` : ''}
-                    ${property.bathrooms > 0 ? `<span>🚿 ${property.bathrooms}</span>` : ''}
-                    <span>📐 ${property.area}m²</span>
-                </div>
+                ${featuresHTML}
                 <button class="btn btn-primary" onclick="viewProperty(${property.id})">View Details</button>
             </div>
         </div>
@@ -103,10 +118,13 @@ const notificationStyles = `
     }
 `;
 
-// Add styles to document
-const styleSheet = document.createElement('style');
-styleSheet.textContent = notificationStyles;
-document.head.appendChild(styleSheet);
+// Add styles to document only once
+if (!document.getElementById('notificationStyles')) {
+    const styleSheet = document.createElement('style');
+    styleSheet.id = 'notificationStyles';
+    styleSheet.textContent = notificationStyles;
+    document.head.appendChild(styleSheet);
+}
 
 // Mobile menu toggle
 document.addEventListener('DOMContentLoaded', function() {

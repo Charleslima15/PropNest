@@ -137,6 +137,7 @@ function adminLogin(username, password) {
 
 function adminLogout() {
     localStorage.setItem('adminLoggedIn', 'false');
+    localStorage.removeItem('adminLoggedIn');
 }
 
 // Search and filter functions
@@ -237,3 +238,87 @@ function searchAndFilter(searchTerm, filters) {
 
 // Initialize data on first load
 initializeData();
+
+// TENANTS MANAGEMENT
+function getTenants() {
+    const tenants = localStorage.getItem('tenants');
+    return tenants ? JSON.parse(tenants) : [];
+}
+
+function saveTenants(tenants) {
+    localStorage.setItem('tenants', JSON.stringify(tenants));
+}
+
+function getTenantById(id) {
+    const tenants = getTenants();
+    return tenants.find(t => t.id === parseInt(id));
+}
+
+function addTenant(tenant) {
+    const tenants = getTenants();
+    const nextId = tenants.length > 0 ? Math.max(...tenants.map(t => t.id)) + 1 : 1;
+    tenant.id = nextId;
+    tenants.push(tenant);
+    saveTenants(tenants);
+    return tenant;
+}
+
+function updateTenant(updatedTenant) {
+    const tenants = getTenants();
+    const index = tenants.findIndex(t => t.id === updatedTenant.id);
+    if (index !== -1) {
+        tenants[index] = updatedTenant;
+        saveTenants(tenants);
+        return true;
+    }
+    return false;
+}
+
+function removeTenant(id) {
+    const tenants = getTenants();
+    const filteredTenants = tenants.filter(t => t.id !== parseInt(id));
+    saveTenants(filteredTenants);
+    return true;
+}
+
+// OWNERS MANAGEMENT
+function getOwners() {
+    const owners = localStorage.getItem('owners');
+    return owners ? JSON.parse(owners) : [];
+}
+
+function saveOwners(owners) {
+    localStorage.setItem('owners', JSON.stringify(owners));
+}
+
+function getOwnerById(id) {
+    const owners = getOwners();
+    return owners.find(o => o.id === parseInt(id));
+}
+
+function addOwner(owner) {
+    const owners = getOwners();
+    const nextId = owners.length > 0 ? Math.max(...owners.map(o => o.id)) + 1 : 1;
+    owner.id = nextId;
+    owners.push(owner);
+    saveOwners(owners);
+    return owner;
+}
+
+function updateOwner(updatedOwner) {
+    const owners = getOwners();
+    const index = owners.findIndex(o => o.id === updatedOwner.id);
+    if (index !== -1) {
+        owners[index] = updatedOwner;
+        saveOwners(owners);
+        return true;
+    }
+    return false;
+}
+
+function removeOwner(id) {
+    const owners = getOwners();
+    const filteredOwners = owners.filter(o => o.id !== parseInt(id));
+    saveOwners(filteredOwners);
+    return true;
+}
